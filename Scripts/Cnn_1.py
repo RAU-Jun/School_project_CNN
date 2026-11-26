@@ -1,7 +1,7 @@
-# Á¤È®µµ:
+# ì •í™•ë„:
 # 0.9919
 # 0.9912
-# ½ÇÇà½Ã°£: ¾à 17ºĞ
+# ì‹¤í–‰ì‹œê°„: ì•½ 17ë¶„
 
 import os
 import time
@@ -18,24 +18,24 @@ from keras.optimizers import Adam
 now_time = time.time()
 start_time = time.monotonic()
 
-# MNIST µ¥ÀÌÅÍ¼Â ·Îµå
+# MNIST ë°ì´í„°ì…‹ ë¡œë“œ
 (x_train, y_train), (x_test, y_test) = mnist.load_data()
 
-# ÀÌ¹ÌÁö Å©±â Á¤±ÔÈ­
+# ì´ë¯¸ì§€ í¬ê¸° ì •ê·œí™”
 x_train = x_train.reshape(x_train.shape[0], 28, 28, 1)
 x_test = x_test.reshape(x_test.shape[0], 28, 28, 1)
 input_shape = (28, 28, 1)
 
-# µ¥ÀÌÅÍ Á¤±ÔÈ­
+# ë°ì´í„° ì •ê·œí™”
 x_train = x_train.astype('float32') / 255
 x_test = x_test.astype('float32') / 255
 
-# Å¬·¡½º ¶óº§ one-hot ÀÎÄÚµù
+# í´ë˜ìŠ¤ ë¼ë²¨ one-hot ì¸ì½”ë”©
 num_classes = 10
 y_train = np.eye(num_classes)[y_train]
 y_test = np.eye(num_classes)[y_test]
 
-# CNN ¸ğµ¨ Á¤ÀÇ
+# CNN ëª¨ë¸ ì •ì˜
 model = Sequential()
 model.add(Conv2D(32, (3, 3), activation='relu', input_shape=input_shape))
 model.add(MaxPooling2D((2, 2)))
@@ -47,21 +47,21 @@ model.add(Dense(64, activation='relu'))
 model.add(Dropout(0.5))
 model.add(Dense(num_classes, activation='softmax'))
 
-# ¸ğµ¨ ÄÄÆÄÀÏ
+# ëª¨ë¸ ì»´íŒŒì¼
 learning_rate=0.0001
 model.compile(optimizer=Adam(learning_rate=learning_rate), loss='categorical_crossentropy', metrics=['accuracy'])
 
-# ¸ğµ¨ ÇĞ½À
+# ëª¨ë¸ í•™ìŠµ
 batch_size = 128
-epochs = 200            # ÀÌÂ÷ÇÔ¼öÀÇ ±ØÁ¡¿¡ °¡±î¿î 200¹ø
+epochs = 200            # ì´ì°¨í•¨ìˆ˜ì˜ ê·¹ì ì— ê°€ê¹Œìš´ 200ë²ˆ
 history = model.fit(x_train, y_train, batch_size=batch_size, epochs=epochs, validation_data=(x_test, y_test))
 
-# ¸ğµ¨ Æò°¡
+# ëª¨ë¸ í‰ê°€
 score = model.evaluate(x_test, y_test, verbose=0)
 print('Test loss:', score[0])
 print('Test accuracy:', score[1])
 
-# ½ÇÇà½Ã°£ Ãâ·Â(2)
+# ì‹¤í–‰ì‹œê°„ ì¶œë ¥(2)
 end_time = time.monotonic()
 delta_time = time.time() - now_time
 
@@ -69,7 +69,7 @@ print("time: ", delta_time)
 print("monotonic: ", end_time - start_time)
 
 ####################################
-# ÇĞ½À ¼Õ½Ç°ú °ËÁõ ¼Õ½Ç ±×·¡ÇÁ ±×¸®±â
+# í•™ìŠµ ì†ì‹¤ê³¼ ê²€ì¦ ì†ì‹¤ ê·¸ë˜í”„ ê·¸ë¦¬ê¸°
 plt.plot(history.history['loss'], marker='o', label='Training Loss')
 plt.plot(history.history['val_loss'], marker='x', label='Validation Loss')
 plt.xlabel('Epochs')
@@ -78,7 +78,7 @@ plt.legend()
 plt.title('Training and Validation Loss Over Epochs')
 plt.show()
 
-# ÇĞ½À Á¤È®µµ¿Í °ËÁõ Á¤È®µµ ±×·¡ÇÁ ±×¸®±â
+# í•™ìŠµ ì •í™•ë„ì™€ ê²€ì¦ ì •í™•ë„ ê·¸ë˜í”„ ê·¸ë¦¬ê¸°
 plt.plot(history.history['accuracy'], marker='o', label='Training Accuracy')
 plt.plot(history.history['val_accuracy'], marker='x', label='Validation Accuracy')
 plt.xlabel('Epochs')

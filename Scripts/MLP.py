@@ -1,7 +1,7 @@
-# Á¤È®µµ:
+# ì •í™•ë„:
 # 0.9755
 # 0.97
-# ½ÇÇà½Ã°£: Æò±Õ 30ÃÊ
+# ì‹¤í–‰ì‹œê°„: í‰ê·  30ì´ˆ
 
 from os import system
 import time
@@ -15,38 +15,38 @@ from tensorflow.keras.optimizers import Adam
 now_time = time.time()
 start_time = time.monotonic()
 
-# MNIST µ¥ÀÌÅÍ¼Â ·Îµå
+# MNIST ë°ì´í„°ì…‹ ë¡œë“œ
 (x_train, y_train), (x_test, y_test) = mnist.load_data()
 
-# µ¥ÀÌÅÍ ÀüÃ³¸®
+# ë°ì´í„° ì „ì²˜ë¦¬
 x_train = x_train / 255.0
 x_test = x_test / 255.0
 
-# ¸ğµ¨ Á¤ÀÇ
+# ëª¨ë¸ ì •ì˜
 model = Sequential([
     Flatten(input_shape=(28, 28)),
     Dense(128, activation='relu'),
     Dense(10, activation='softmax')
 ])
 
-# ¸ğµ¨ ÄÄÆÄÀÏ
+# ëª¨ë¸ ì»´íŒŒì¼
 learning_rate=0.0001
 model.compile(optimizer=Adam(learning_rate=learning_rate),
               loss='categorical_crossentropy',
               metrics=['accuracy'])
 
-# ¸ğµ¨ ÇĞ½À
+# ëª¨ë¸ í•™ìŠµ
 history = model.fit(x_train, tf.one_hot(y_train, 10),
-          epochs=200,                               # ÀÌÂ÷ÇÔ¼öÀÇ ±ØÁ¡¿¡ °¡±î¿î 200¹ø
+          epochs=200,                               # ì´ì°¨í•¨ìˆ˜ì˜ ê·¹ì ì— ê°€ê¹Œìš´ 200ë²ˆ
           batch_size=32,
           validation_data=(x_test, tf.one_hot(y_test, 10)))
 
-# ¸ğµ¨ Æò°¡
+# ëª¨ë¸ í‰ê°€
 loss, accuracy = model.evaluate(x_test, tf.one_hot(y_test, 10))
 print(f'Test Loss: {loss:.4f}')
 print(f'Test Accuracy: {accuracy:.4f}')
 
-# ½ÇÇà½Ã°£ Ãâ·Â(2)
+# ì‹¤í–‰ì‹œê°„ ì¶œë ¥(2)
 end_time = time.monotonic()
 delta_time = time.time() - now_time
 
@@ -54,7 +54,7 @@ print("time: ", delta_time)
 print("monotonic: ", end_time - start_time)
 
 ####################################
-# ÇĞ½À ¼Õ½Ç°ú °ËÁõ ¼Õ½Ç ±×·¡ÇÁ ±×¸®±â
+# í•™ìŠµ ì†ì‹¤ê³¼ ê²€ì¦ ì†ì‹¤ ê·¸ë˜í”„ ê·¸ë¦¬ê¸°
 plt.plot(history.history['loss'], marker='o', label='Training Loss')
 plt.plot(history.history['val_loss'], marker='x', label='Validation Loss')
 plt.xlabel('Epochs')
@@ -63,7 +63,7 @@ plt.legend()
 plt.title('Training and Validation Loss Over Epochs')
 plt.show()
 
-# ÇĞ½À Á¤È®µµ¿Í °ËÁõ Á¤È®µµ ±×·¡ÇÁ ±×¸®±â
+# í•™ìŠµ ì •í™•ë„ì™€ ê²€ì¦ ì •í™•ë„ ê·¸ë˜í”„ ê·¸ë¦¬ê¸°
 plt.plot(history.history['accuracy'], marker='o', label='Training Accuracy')
 plt.plot(history.history['val_accuracy'], marker='x', label='Validation Accuracy')
 plt.xlabel('Epochs')
